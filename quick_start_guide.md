@@ -44,11 +44,11 @@ Para que la Central reconozca tus dispositivos de forma segura, solo tienes que 
 
 ---
 
-## 4. Configurar la alarma desde tu móvil (App *Alarmable*)
+## 4. Configurar la alarma desde tu móvil (App *Alarma BLE*)
 
 ### 📱 Conectar por primera vez
 1. **Enciende el Bluetooth de la Central:** Puedes hacerlo dando un **toque corto** al botón lateral de la Central, o manteniendo pulsada la tecla **`D` durante 2 segundos** en el teclado e introduciendo tu PIN (`1234`).
-2. Abre la App **Alarmable** en tu teléfono y pulsa **Conectar**.
+2. Abre la App **Alarma BLE** en tu teléfono y pulsa **Conectar**.
 3. **Código de emparejamiento (solo la primera vez):** Tu móvil te pedirá una clave de 6 números. Mira la pantalla del teclado: ahí te aparecerá ese código durante unos segundos (`PIN: XXXXXX`). Escríbelo en el móvil.
 4. Por último, introduce tu **PIN de Administrador (`1234`)** para entrar. Al conectarte, la App pondrá en hora la Central automáticamente.
 
