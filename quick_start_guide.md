@@ -1,103 +1,104 @@
-# 🚀 Guía de Inicio Rápido — Sistema de Alarma Modular (v2.1.7)
+# 🏠 Guía de Inicio Rápido — Tu Sistema de Alarma
 
-Manual práctico de puesta en marcha, vinculación inalámbrica, configuración inicial desde la App **Alarmable** y uso cotidiano del teclado.
-
----
-
-## 1. Primera Puesta en Marcha y Credenciales de Fábrica
-
-1. **Orden de encendido recomendado:**
-   * Enciende primero la **Central** (alimentador 5 V + batería de respaldo 18650).
-   * Enciende el **Teclado** (mostrará `NO EMPAREJADO / Pulse PAIR 3 seg`).
-   * Mantén los **Sensores** sin pila (o en reposo) hasta que vayas a vincularlos uno a uno.
-2. **Credenciales iniciales:**
-   * **Usuario inicial:** `Admin` (Slot `#0`, rol *Administrador*).
-   * **PIN de fábrica:** **`1234`** *(cámbialo en cuanto conectes la App móvil por primera vez)*.
+¡Bienvenido a tu sistema de alarma! Esta guía te acompañará paso a paso para ponerlo en marcha por primera vez, conectar tus dispositivos y controlar la seguridad de tu casa de forma sencilla desde el teclado y desde tu teléfono móvil.
 
 ---
 
-## 2. Vinculación Inalámbrica de Dispositivos (Sin Cables)
+## 1. ¿Cómo funciona tu alarma? Los 3 pilares del sistema
 
-Todos los dispositivos se emparejan mediante intercambio cifrado **ECDH** abriendo una ventana de aprendizaje de **20 segundos** en la Central:
+Antes de tocar ningún botón, conviene entender cómo está organizado el equipo. Tu alarma es un **sistema modular totalmente inalámbrico** dividido en **tres grupos de componentes** que trabajan en equipo sin necesidad de tirar cables por las paredes:
 
-### A) Vincular (o sustituir) el Teclado Principal
-1. En la **Central**, mantén pulsado el botón físico (`GPIO 32`) durante **3 segundos** hasta que el LED azul parpadee rápido.
-2. En el **Teclado**, mantén pulsado el botón trasero/oculto **`PAIR` (`GPIO 20`) durante 3 segundos**:
-   * Si el teclado era nuevo (`NO EMPAREJADO`), pasará directamente a `EMPAREJANDO...`.
-   * Si el teclado ya estaba vinculado antes, mostrará `RE-EMPAREJAR? / *=No #=Si`; pulsa **`#`** para confirmar.
-3. En menos de 2 segundos el teclado se enlazará, mostrará **`DESARMADO`** y el LED de la Central dejará de parpadear.
-   > **Nota:** Si algún día sustituyes el teclado por otro nuevo, basta con repetir estos 2 pasos; la Central reemplaza automáticamente al teclado anterior.
+1. **La Central (el cerebro del sistema):** Es la unidad principal que coordina toda la seguridad, decide cuándo hacer sonar la sirena, guarda el registro de todo lo que ocurre y se comunica tanto con tu teléfono móvil por Bluetooth como con Internet (si quieres recibir avisos en Telegram).
+2. **El Teclado (tu panel de control diario):** Es la consola con pantalla y botones que colocarás cerca de la puerta de entrada. Desde aquí podrás activar o desactivar la alarma al entrar y salir de casa, ver de un vistazo si te has dejado alguna ventana abierta y consultar el estado del sistema.
+3. **Los Sensores (los ojos y oídos de tu casa):** Son los pequeños detectores de apertura (para puertas y ventanas) o de movimiento que vigilan cada estancia. Funcionan con batería y avisan al instante a la Central si detectan cualquier intrusión o manipulación.
 
-### B) Vincular los Sensores (hasta 10)
-1. En la **Central**, mantén pulsado el botón físico (`GPIO 32`) durante **3 segundos** (LED parpadeando rápido).
-2. Inserta la pila 18650 en el **Sensor** (o abre/cierra su pulsador de *tamper* interno).
-3. El sensor se vinculará en el primer slot libre (`#0` a `#9`) y el LED de la Central volverá a su estado fijo.
-4. Repite el proceso para cada sensor adicional.
+### ¿Por qué hay que "vincularlos" al principio?
+Al comunicarse por radio sin cables, la Central necesita saber exactamente qué teclado y qué sensores son los tuyos para hacerles caso únicamente a ellos e ignorar cualquier otra señal externa. Este proceso se llama **vinculación (o emparejamiento)** y crea un enlace privado y cifrado entre cada dispositivo y la Central. Solo tendrás que hacerlo una vez durante la puesta en marcha, tal y como te explicamos un poco más abajo.
 
 ---
 
-## 3. Configuración Inicial desde la App Android (`Alarmable`)
+## 2. Antes de empezar: Primer encendido y clave inicial
 
-### Paso 1: Conectar por Bluetooth (BLE)
-1. Activa el Bluetooth en la Central mediante cualquiera de estas dos vías:
-   * **Desde la Central:** Pulsa brevemente (`< 1 s`) el botón físico `GPIO 32` (el LED azul quedará encendido fijo).
-   * **Desde el Teclado:** Mantén pulsada la tecla **`D` durante 2 segundos**, introduce tu PIN (`1234`) y lee en el LCD el **PIN dinámico de 6 dígitos** (`BLUETOOTH ON / PIN: XXXXXX`).
-2. Abre la App **Alarmable** en tu móvil y pulsa **Conectar**.
-3. Si es la primera vez que conectas ese teléfono, Android te pedirá el **Passkey de 6 dígitos** que parpadea en el LCD del teclado (o en el monitor serie de la Central).
-4. Introduce tu **PIN de Administrador de 4 dígitos** (`1234`) para entrar. Al conectar, la App sincroniza automáticamente la fecha y hora de la Central.
-
-### Paso 2: Ajustes Mínimos Recomendados (Pestaña *Instalación*)
-1. **Parámetros Generales:**
-   * Revisa los **retardos de entrada** (defecto `15 s`) y **salida** (defecto `45 s`).
-   * Si estás haciendo pruebas en casa y no quieres que suene la sirena exterior, activa temporalmente **`Silenciar sirena física (Modo Pruebas)`**.
-   * Activa **`Aviso acústico puerta (Chime)`** si quieres que el teclado emita un doble pitido suave al abrir puertas estando desarmada.
-2. **Zonas (`0` a `9`):**
-   * Pon nombre a las zonas que vayas a usar (ej. `Z0: Entrada`, `Z1: Salón`, `Z2: Dormitorios`).
-   * Marca **`Proteger en Modo Noche (Tecla B)`** en las zonas perimetrales o de planta baja que quieras vigilar mientras duermes.
-3. **Sensores (`#0` a `#9`):**
-   * Abre cada sensor vinculado, asígnale un **nombre claro** (máx. 12 letras, ej. `Puerta Calle`), su **Zona (`0..9`)** y su **Tipo**:
-     * *Instantáneo:* Dispara al instante si la zona está armada (ideal para ventanas y PIR interiores).
-     * *Retardado:* Inicia la cuenta atrás de entrada al abrirse (obligatorio para la puerta por donde entras a desarmar).
-     * *Silencioso (Inst./Ret.):* Manda alerta crítica a Telegram/App sin encender la sirena.
-
-### Paso 3: Cambiar el PIN de Administrador (Pestaña *Usuarios*)
-1. Pulsa sobre **`#0 · Admin`**, toca **`Cambiar PIN`**, escribe tu nuevo código personal de 4 dígitos y pulsa **`Aplicar`**.
-2. Pulsa el botón inferior **`Guardar`** (te pedirá el PIN actual `1234` una última vez para autorizar el cambio).
-
-### Paso 4: *(Opcional)* Alertas Remotas por Wi-Fi y Telegram
-1. En **Parámetros Generales**, pulsa **`Notificaciones Wi-Fi / Telegram`**.
-2. Introduce el nombre de tu red Wi-Fi (2,4 GHz), contraseña, **Bot Token** y **Chat ID** de Telegram (y opcionalmente tu URL de *Healthchecks.io* para supervisión de latido cada 25 min).
-3. Marca **`Enviar mensaje de prueba al guardar`** y pulsa **`Guardar`**.
+* **Enciende primero la Central:** Conéctala a la corriente con su alimentador y asegúrate de que su batería de respaldo esté puesta para que siga protegiéndote aunque se vaya la luz.
+* **Tu clave de fábrica:** El sistema viene configurado de serie con un usuario Administrador y el código **PIN `1234`**. Por tu seguridad, te recomendamos cambiarlo por uno personal nada más configurar la App en tu móvil.
 
 ---
 
-## 4. Chuleta de Uso Diario en el Teclado
+## 3. Conectar el Teclado y los Sensores (Vinculación sin cables)
 
-| Acción que deseas hacer | Qué pulsar en el Teclado | Qué ocurre |
+Para que la Central reconozca tus dispositivos de forma segura, solo tienes que seguir estos sencillos pasos:
+
+### 🔗 Paso 1: Vincular el Teclado
+1. En la **Central**, mantén pulsado el botón lateral durante **3 segundos** hasta que veas que la luz azul parpadea rápido (eso indica que está lista para conocer dispositivos nuevos).
+2. En el **Teclado**, mantén pulsado el botón trasero **`PAIR`** durante **3 segundos**:
+   * Si es la primera vez que lo enciendes, empezará a buscar la Central automáticamente.
+   * Si ya estuvo conectado antes, te preguntará en pantalla si quieres volver a emparejarlo; pulsa la tecla **`#`** para confirmar.
+3. ¡Listo! En un par de segundos la pantalla pondrá **`DESARMADO`** y la luz de la Central dejará de parpadear.
+   > *Consejo:* Si en el futuro cambias el teclado por uno nuevo, repite estos mismos pasos; el nuevo sustituirá al anterior automáticamente.
+
+### 🔗 Paso 2: Vincular tus Sensores (puertas, ventanas, movimiento)
+1. En la **Central**, vuelve a mantener pulsado el botón lateral **3 segundos** (luz azul parpadeando).
+2. Ponle la pila al **Sensor** (o abre y cierra su tapa).
+3. Verás que la luz de la Central se queda fija: el sensor ya está guardado y vinculado.
+4. Repite lo mismo con cada sensor que quieras añadir (puedes instalar hasta 10).
+
+---
+
+## 4. Configurar la alarma desde tu móvil (App *Alarmable*)
+
+### 📱 Conectar por primera vez
+1. **Enciende el Bluetooth de la Central:** Puedes hacerlo dando un **toque corto** al botón lateral de la Central, o manteniendo pulsada la tecla **`D` durante 2 segundos** en el teclado e introduciendo tu PIN (`1234`).
+2. Abre la App **Alarmable** en tu teléfono y pulsa **Conectar**.
+3. **Código de emparejamiento (solo la primera vez):** Tu móvil te pedirá una clave de 6 números. Mira la pantalla del teclado: ahí te aparecerá ese código durante unos segundos (`PIN: XXXXXX`). Escríbelo en el móvil.
+4. Por último, introduce tu **PIN de Administrador (`1234`)** para entrar. Al conectarte, la App pondrá en hora la Central automáticamente.
+
+### ⚙️ Ajustes recomendados nada más entrar
+En la pestaña **Instalación** podrás dejarlo todo a tu gusto:
+* **Tiempos y sonidos (*Parámetros Generales*):**
+  * **Tiempo de salida (`45 s`):** Los segundos que tienes para salir de casa y cerrar la puerta tras activar la alarma.
+  * **Tiempo de entrada (`15 s`):** Los segundos que tienes para llegar al teclado y poner tu PIN cuando entras en casa.
+  * **Modo Pruebas:** Si estás probando los sensores y no quieres despertar a los vecinos, activa *Silenciar sirena física*. ¡No olvides desactivarlo cuando termines!
+  * **Aviso de puerta (*Chime*):** Si lo activas, el teclado hará un suave "bip-bip" cada vez que alguien abra una puerta estando la alarma apagada.
+* **Pon nombre a tus Zonas:** Divide tu casa como prefieras (por ejemplo: *Zona 0: Entrada*, *Zona 1: Salón*, *Zona 2: Dormitorios*). Además, puedes marcar qué zonas quieres **Proteger en Modo Noche** para activarlas cuando te vayas a dormir.
+* **Configura cada Sensor:** Ponles un nombre fácil de reconocer (ej. *Puerta Calle*, *Ventana Salón*), elige en qué zona están y selecciona cómo deben actuar:
+  * **Instantáneo:** Salta en cuanto se abre (ideal para ventanas y habitaciones).
+  * **Retardado:** Te da tiempo a entrar y desarmar sin que suene la sirena (ponlo en la puerta principal por la que entras a casa).
+  * **Silencioso:** Te avisa al móvil sin hacer sonar la sirena.
+
+### 🔑 Cambia tu PIN personal
+Ve a la pestaña **Usuarios**, toca sobre **Admin**, pulsa **Cambiar PIN**, escribe tu nueva clave de 4 números y dale a **Aplicar**. Cuando termines todos tus ajustes, pulsa el botón **Guardar** de abajo del todo (te pedirá tu PIN antiguo `1234` para confirmar).
+
+### 📲 *(Opcional)* Recibir avisos en Telegram cuando no estés en casa
+Si quieres que la alarma te escriba a Telegram si salta o si se va la luz:
+1. Entra en **Parámetros Generales → Notificaciones Wi-Fi / Telegram**.
+2. Escribe el nombre de tu Wi-Fi de casa (red 2,4 GHz), su contraseña, el *Bot Token* y tu *Chat ID* de Telegram.
+3. Activa **Enviar mensaje de prueba al guardar** y pulsa **Guardar**. En unos segundos recibirás un mensaje de confirmación en tu móvil.
+
+---
+
+## 5. El día a día: Cómo usar el Teclado
+
+| ¿Qué quieres hacer? | Qué pulsar en el Teclado | Qué hará la alarma |
 | :--- | :--- | :--- |
-| **Armar tus zonas** (en `DESARMADO`) | Teclea tu **PIN (4 dígitos)** | Inicia cuenta atrás de salida (`SALIENDO`) de tus zonas asignadas. |
-| **Desarmar** (en `ARMADO`, retardos o alarma) | Teclea tu **PIN (4 dígitos)** | Apaga sirena y desarma tus zonas asignadas (`DESARMADO`). |
-| **Armado Total rápido** (sin PIN) | Mantén **`A` durante 2 segundos** | Arma inmediatamente todas las zonas que tengan sensores activos. |
-| **Armado Noche silencioso** (sin PIN) | Mantén **`B` durante 2 segundos** | Arma solo las zonas marcadas como *Modo Noche* sin emitir pitidos de salida. |
-| **Armar zonas concretas** | Mantén **`C` 2 s** → pulsa **`1`** → elige zonas (`0..9`) → **`#`** + **PIN** | Arma únicamente las zonas que hayas marcado en pantalla. |
-| **Anular sensores (Bypass)** | Mantén **`C` 2 s** → pulsa **`2`** → elige sensores (`0..9`) → **`#`** + **PIN** | Excluye temporalmente los sensores elegidos hasta el próximo desarmado. |
-| **Bypass rápido ante ventana abierta** | Si al armar sale `ABR:<Sensor>`, pulsa **`#`** antes de 6 s | Anula automáticamente ese sensor abierto y completa el armado. |
-| **Encender / apagar Bluetooth** | Mantén **`D` 2 s** + **PIN** | Activa el BLE durante 3 min (mostrando el Passkey de 6 dígitos) o lo apaga. |
-| **Borrar dígitos a medias / Salir de menú** | Pulsa **`*`** | Cancela la entrada de PIN actual o cierra el submenú sin cambios. |
+| **Activar la alarma al salir** | Escribe tu **PIN de 4 números** | Empieza la cuenta atrás (`SALIENDO`) para que salgas de casa. |
+| **Apagar la alarma al entrar** | Escribe tu **PIN de 4 números** | Desactiva la vigilancia (`DESARMADO`) y apaga la sirena si sonaba. |
+| **Activar TODO rápido** (sin PIN) | Mantén **`A` durante 2 segundos** | Activa todas las zonas de la casa al instante. |
+| **Modo Noche** (sin PIN ni pitidos) | Mantén **`B` durante 2 segundos** | Protege solo las zonas de noche sin hacer ruido para no despertar a nadie. |
+| **Elegir qué zonas activar** | Mantén **`C` 2 s** → pulsa **`1`** → marca zonas → **`#`** + **PIN** | Protege únicamente las habitaciones o plantas que elijas. |
+| **Dejar una ventana abierta (Bypass)** | Mantén **`C` 2 s** → pulsa **`2`** → elige sensor → **`#`** + **PIN** | Anula ese sensor temporalmente para poder activar el resto de la casa. |
+| **Activar con una ventana abierta** | Si en pantalla sale `ABR:<Sensor>`, pulsa **`#`** rápido | Ignora esa ventana abierta y activa el resto de la alarma al momento. |
+| **Conectar la App del móvil** | Mantén **`D` 2 s** + tu **PIN** | Enciende el Bluetooth durante 3 minutos y te muestra el código en pantalla. |
+| **Me he equivocado al teclear** | Pulsa **`*`** | Borra los números que llevabas escritos o sale del menú. |
 
 ---
 
-## 5. Significado de los Avisos en la Esquina Superior Derecha del LCD
+## 6. ¿Qué significan las letras de la esquina superior derecha?
 
-Cuando el teclado está en **`DESARMADO`** o **`SALIENDO`**, la esquina superior derecha rota cada `1,2 s` mostrando códigos de 2 letras si hay alguna incidencia activa:
+Si ves dos letras parpadeando arriba a la derecha en la pantalla del teclado, te están avisando de algo importante:
 
-| Código | Significado | Cómo se resuelve |
-| :--- | :--- | :--- |
-| **`S0`..`S9`** | Sensor abierto ahora mismo (ej. puerta o ventana abierta). | Cierra la puerta/ventana o hazle *Bypass* si quieres armar. |
-| **`T0`..`T9`** | Tapa antisabotaje (*Tamper*) abierta en ese sensor. | Cierra correctamente la carcasa del sensor indicado. |
-| **`F0`..`F9`** | Sensor sin comunicación (*Offline*, > 1 h sin latido). | Revisa la pila 18650 del sensor o acércalo a la Central. |
-| **`TT`** | Tapa antisabotaje (*Tamper*) abierta en el **Teclado**. | Encaja bien la tapa del teclado (bloquea el armado mientras esté abierto). |
-| **`TC`** | Tapa antisabotaje (*Tamper*) abierta en la **Central**. | Encaja bien la tapa de la Central (bloquea el armado mientras esté abierto). |
-| **`AC`** | Corte de corriente eléctrica de 230 V en la Central. | La Central sigue funcionando con su batería 18650 UPS; revisa el enchufe/automático. |
-| **`BC`** | Batería de respaldo baja (`<= 15%`) en la **Central**. | Restablece la alimentación de 5 V para recargar la celda 18650. |
-| **`BT`** | Batería baja (`<= 15%`) en el **Teclado**. | Recarga o sustituye las baterías 18650 del teclado. |
+* **`S0` a `S9`:** Hay una puerta o ventana abierta en ese momento (el número indica qué sensor es).
+* **`T0` a `T9`:** La tapa de ese sensor está mal cerrada o alguien la ha abierto.
+* **`F0` a `F9`:** Llevamos más de 1 hora sin recibir señal de ese sensor (revisa si se le ha agotado la pila).
+* **`TT` / `TC`:** La tapa del **Teclado** (`TT`) o de la **Central** (`TC`) está abierta. Por seguridad, no podrás activar la alarma hasta cerrarla bien.
+* **`AC`:** Se ha ido la luz en casa (la Central sigue funcionando gracias a su batería interna).
+* **`BC` / `BT`:** La batería de respaldo de la **Central** (`BC`) o del **Teclado** (`BT`) está baja y necesita recargarse.
